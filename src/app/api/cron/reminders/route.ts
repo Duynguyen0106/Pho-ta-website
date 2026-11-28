@@ -5,7 +5,15 @@ import { sendBookingReminder } from "@/lib/notifications/send";
 
 export async function GET(request: NextRequest) {
   const authHeader = request.headers.get("authorization");
-  const cronSecret = process.env.CRON_SECRET;
+  const cronSecret = process.env.CRON_SECRET?.trim();
+  const isProd = process.env.NODE_ENV === "production";
+
+  if (isProd && !cronSecret) {
+    return NextResponse.json(
+      { error: "Cron is not configured (set CRON_SECRET on the Worker)." },
+      { status: 503 },
+    );
+  }
 
   if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

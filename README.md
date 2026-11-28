@@ -82,7 +82,7 @@ If both are configured, **SMTP is used by default** (unless `EMAIL_PROVIDER=rese
 
 ### Step 4 — Deploy (Cloudflare or Vercel)
 
-**Cloudflare Workers (recommended for new hosting):** see **[docs/CLOUDFLARE.md](docs/CLOUDFLARE.md)** — `npm run build:cloudflare`, GitHub Action `deploy-cloudflare.yml`, add `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` secrets.
+**Cloudflare Workers (recommended for new hosting):** see **[docs/CLOUDFLARE.md](docs/CLOUDFLARE.md)** and **[docs/PRODUCTION-CHECKLIST.md](docs/PRODUCTION-CHECKLIST.md)** — `npm run build:cloudflare`, GitHub Action `deploy-cloudflare.yml`, Worker secrets, DNS cutover.
 
 ### Step 4b — Deploy to Vercel (one project only)
 
@@ -180,7 +180,7 @@ EMAIL_FROM=Pho Ta <onboarding@resend.dev>
 TWILIO_ACCOUNT_SID=your-sid
 TWILIO_AUTH_TOKEN=your-token
 TWILIO_PHONE_NUMBER=+44...
-ADMIN_PASSWORD=123456
+ADMIN_PASSWORD=<strong-password-in-worker-secrets-only>
 CRON_SECRET=your-generated-secret
 REMINDER_MODE=daily
 ```
