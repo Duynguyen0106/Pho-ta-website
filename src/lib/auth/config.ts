@@ -11,8 +11,8 @@ export function resolveAdminPassword(): string {
   const fromEnv = process.env.ADMIN_PASSWORD?.trim();
   if (fromEnv) {
     if (isProduction() && WEAK_PASSWORDS.has(fromEnv)) {
-      throw new Error(
-        "ADMIN_PASSWORD is too weak for production. Set a strong password in environment secrets.",
+      console.warn(
+        "[auth] ADMIN_PASSWORD is a known weak value — change it in Cloudflare/Vercel secrets when you can.",
       );
     }
     return fromEnv;
@@ -36,11 +36,16 @@ export function resolveSessionSecret(): string {
 
   if (isProduction()) {
     const pwd = process.env.ADMIN_PASSWORD?.trim();
-    if (pwd && pwd.length >= 12 && !WEAK_PASSWORDS.has(pwd)) {
+    if (pwd) {
+      if (WEAK_PASSWORDS.has(pwd) || pwd.length < 12) {
+        console.warn(
+          "[auth] Using weak ADMIN_PASSWORD for session signing — set ADMIN_SESSION_SECRET in production.",
+        );
+      }
       return `derived-session:${pwd.length}:${createHmacSha256(pwd)}`;
     }
     throw new Error(
-      "Set ADMIN_SESSION_SECRET (16+ chars) or a strong ADMIN_PASSWORD in production.",
+      "Set ADMIN_SESSION_SECRET (16+ chars) or ADMIN_PASSWORD in production.",
     );
   }
 

@@ -156,6 +156,8 @@ Share the admin URL and password with managers only:
 
 Without Supabase credentials, bookings are stored locally in `.data/` for development only.
 
+If `/api/health` shows `databaseReachable: false` or `status: degraded`, the Supabase project URL does not resolve or keys are wrong — time slots may still load, but **new bookings cannot be saved** until you fix the project in the [Supabase dashboard](https://supabase.com/dashboard) and update Cloudflare/Vercel secrets (`NEXT_PUBLIC_SUPABASE_URL`, keys, and preferably `SUPABASE_SERVICE_ROLE_KEY`).
+
 **Menu helper:** Set `OPENAI_API_KEY` in Vercel for natural-language answers from live menu data. OpenRouter keys are detected automatically. Without a key, the helper still works using keyword search over the menu.
 
 **Email confirmations:** Use **SMTP** (restaurant Gmail + app password) or **Resend** (verified domain). SMTP sends guest confirmations immediately from your restaurant address without Resend.

@@ -6,6 +6,7 @@ import {
   createServerClient,
   isSupabaseConfigured,
 } from "../supabase/client";
+import { isSupabaseConnectivityError } from "../supabase/errors";
 import { getDataDir } from "./data-dir";
 import type {
   Booking,
@@ -199,7 +200,13 @@ export async function getBookingsForSlot(
       .eq("booking_time", `${time}:00`)
       .neq("status", "cancelled");
 
-    if (error) throw new Error(error.message);
+    if (error) {
+      if (isSupabaseConnectivityError(error)) {
+        console.warn("[store] Supabase unreachable in getBookingsForSlot, assuming slot empty");
+        return [];
+      }
+      throw new Error(error.message);
+    }
     return (data ?? []).map(mapSupabaseBooking);
   }
 

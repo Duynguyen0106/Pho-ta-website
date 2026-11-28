@@ -19,6 +19,15 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Invalid location" }, { status: 400 });
   }
 
-  const slots = await getAvailability(location, date, partySize);
-  return NextResponse.json({ slots });
+  try {
+    const slots = await getAvailability(location, date, partySize);
+    return NextResponse.json({ slots });
+  } catch (err) {
+    console.error("[availability]", err);
+    const message = err instanceof Error ? err.message : "Availability lookup failed";
+    return NextResponse.json(
+      { error: "Could not load availability. Please try again shortly.", detail: message },
+      { status: 503 },
+    );
+  }
 }
