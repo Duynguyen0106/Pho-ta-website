@@ -41,7 +41,7 @@ if (error.code === "PGRST205") {
   console.log("✓ Supabase connected");
   console.log("✗ Tables not created yet");
   console.log("\nRun supabase/setup-complete.sql in your Supabase SQL Editor:");
-  console.log("  https://supabase.com/dashboard/project/sccrvdqrllsgnxctyrhr/sql/new");
+  console.log("  https://supabase.com/dashboard/project/rabjquyhkddwroxjsdcl/sql/new");
   process.exit(1);
 }
 

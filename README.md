@@ -170,7 +170,7 @@ Copy these into **Project → Settings → Environment Variables** (all three en
 
 ```
 NEXT_PUBLIC_SITE_URL=https://www.photarestaurants.com
-NEXT_PUBLIC_SUPABASE_URL=https://sccrvdqrllsgnxctyrhr.supabase.co
+NEXT_PUBLIC_SUPABASE_URL=https://rabjquyhkddwroxjsdcl.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-key
 RESEND_API_KEY=your-resend-api-key
 EMAIL_FROM=Pho Ta <onboarding@resend.dev>

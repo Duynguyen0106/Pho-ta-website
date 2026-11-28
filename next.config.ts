@@ -4,10 +4,9 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_SUPABASE_URL:
       process.env.NEXT_PUBLIC_SUPABASE_URL ??
-      "https://sccrvdqrllsgnxctyrhr.supabase.co",
+      "https://rabjquyhkddwroxjsdcl.supabase.co",
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
-      "sb_publishable_TgjoQQxJW0tN17Ad8s6zJA_Irzwq727",
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "",
   },
   images: {
     remotePatterns: [
