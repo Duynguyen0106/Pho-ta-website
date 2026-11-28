@@ -22,8 +22,8 @@
   "vars": {
     "PHO_TA_SERVERLESS": "1",
     "NEXT_PUBLIC_SITE_URL": "https://www.photarestaurants.com",
-    "NEXT_PUBLIC_SUPABASE_URL": "https://sccrvdqrllsgnxctyrhr.supabase.co",
-    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_TgjoQQxJW0tN17Ad8s6zJA_Irzwq727"
+    "NEXT_PUBLIC_SUPABASE_URL": "https://rabjquyhkddwroxjsdcl.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_vnCeACL0F15ju_cFrFT0Wg_qh-HaEUK"
   },
   "observability": {
     "enabled": true

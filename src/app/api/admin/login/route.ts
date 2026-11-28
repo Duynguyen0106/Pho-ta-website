@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { COOKIE_NAME } from "@/lib/auth/admin";
-import { resolveAdminPassword } from "@/lib/auth/config";
 import {
   createAdminSessionToken,
   verifyAdminPassword,
@@ -33,10 +32,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  try {
-    resolveAdminPassword();
-  } catch (configError) {
-    console.error("[admin/login:config]", configError);
+  if (!process.env.ADMIN_PASSWORD?.trim() && process.env.NODE_ENV === "production") {
     return NextResponse.json(
       { error: "Admin login is not configured. Contact the site owner." },
       { status: 503 },

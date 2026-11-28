@@ -6,6 +6,7 @@ import {
   createServerClient,
   isSupabaseConfigured,
 } from "../supabase/client";
+import { isSupabaseConnectivityError } from "../supabase/errors";
 import type { BlackoutDate, LocationSlug } from "../types";
 
 function blackoutsFile(): string {
@@ -65,7 +66,13 @@ export async function listBlackoutDates(filters?: {
     if (filters?.to) query = query.lte("blackout_date", filters.to);
 
     const { data, error } = await query;
-    if (error) throw new Error(error.message);
+    if (error) {
+      if (isSupabaseConnectivityError(error)) {
+        console.warn("[blackout-store] Supabase unreachable, treating as no blackouts");
+        return [];
+      }
+      throw new Error(error.message);
+    }
 
     let rows = (data ?? []).map(mapRow);
     if (filters?.locationSlug) {

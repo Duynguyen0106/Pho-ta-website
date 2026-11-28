@@ -6,6 +6,10 @@ import {
   createServerClient,
   isSupabaseConfigured,
 } from "../supabase/client";
+import {
+  isMissingSupabaseTableError,
+  isSupabaseConnectivityError,
+} from "../supabase/errors";
 import type { Location, LocationSlug } from "../types";
 
 export interface LocationSettings {
@@ -78,7 +82,11 @@ async function readSupabase(): Promise<SiteSettings | null> {
     .maybeSingle();
 
   if (error) {
-    if (error.message.includes("site_settings") || error.code === "PGRST205") {
+    if (isMissingSupabaseTableError(error)) {
+      return null;
+    }
+    if (isSupabaseConnectivityError(error)) {
+      console.warn("[settings-store] Supabase unreachable, using defaults:", error.message);
       return null;
     }
     throw new Error(error.message);

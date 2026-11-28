@@ -41,7 +41,10 @@ npm run check-setup
    - Publishable key → `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
    - (Optional) `service_role` key → `SUPABASE_SERVICE_ROLE_KEY` (keep secret)
 4. Run **`supabase/setup-complete.sql`** in the SQL Editor (creates tables + RLS policies)
+   - Or from your machine: set `DATABASE_URL` to the **Database → Connection string (URI)** from Supabase (replace the password), then `npm run db:setup`. **Do not** put `DATABASE_URL` or the DB password on the Cloudflare Worker — the site uses the API URL and keys only.
 5. Verify: `npm run test-db`
+
+   **CLI alternative:** `supabase login` → `npm run supabase:link` → `npm run supabase:push` — see [docs/SUPABASE-CLI.md](docs/SUPABASE-CLI.md).
 
 ### Step 2 — Email (Resend or SMTP)
 
@@ -156,6 +159,8 @@ Share the admin URL and password with managers only:
 
 Without Supabase credentials, bookings are stored locally in `.data/` for development only.
 
+If `/api/health` shows `databaseReachable: false` or `status: degraded`, the Supabase project URL does not resolve or keys are wrong — time slots may still load, but **new bookings cannot be saved** until you fix the project in the [Supabase dashboard](https://supabase.com/dashboard) and update Cloudflare/Vercel secrets (`NEXT_PUBLIC_SUPABASE_URL`, keys, and preferably `SUPABASE_SERVICE_ROLE_KEY`).
+
 **Menu helper:** Set `OPENAI_API_KEY` in Vercel for natural-language answers from live menu data. OpenRouter keys are detected automatically. Without a key, the helper still works using keyword search over the menu.
 
 **Email confirmations:** Use **SMTP** (restaurant Gmail + app password) or **Resend** (verified domain). SMTP sends guest confirmations immediately from your restaurant address without Resend.
@@ -168,7 +173,7 @@ Copy these into **Project → Settings → Environment Variables** (all three en
 
 ```
 NEXT_PUBLIC_SITE_URL=https://www.photarestaurants.com
-NEXT_PUBLIC_SUPABASE_URL=https://sccrvdqrllsgnxctyrhr.supabase.co
+NEXT_PUBLIC_SUPABASE_URL=https://rabjquyhkddwroxjsdcl.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-key
 RESEND_API_KEY=your-resend-api-key
 EMAIL_FROM=Pho Ta <onboarding@resend.dev>
