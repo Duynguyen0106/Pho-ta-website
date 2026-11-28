@@ -7,7 +7,9 @@
  * Set EMAIL_PROVIDER=resend|smtp to force a provider; otherwise SMTP wins if
  * SMTP_HOST is set, else Resend if RESEND_API_KEY is set.
  */
-export const DEFAULT_STAFF_NOTIFICATION_EMAIL = "v.tran64@yahoo.com.uk";
+/** Comma-separated staff inboxes for new-booking alerts. */
+export const DEFAULT_STAFF_NOTIFICATION_EMAIL =
+  "Photafinchley@gmail.com,v.tran64@yahoo.com.uk";
 
 export type EmailProvider = "resend" | "smtp" | "none";
 
@@ -60,11 +62,19 @@ export function shouldSkipGuestEmail(): boolean {
   );
 }
 
-export function resolveStaffNotificationEmail(): string {
-  return (
+export function resolveStaffNotificationEmails(): string[] {
+  const raw =
     process.env.STAFF_NOTIFICATION_EMAIL?.trim() ||
-    DEFAULT_STAFF_NOTIFICATION_EMAIL
-  );
+    DEFAULT_STAFF_NOTIFICATION_EMAIL;
+  return raw
+    .split(/[,;]/)
+    .map((e) => e.trim())
+    .filter((e) => e.includes("@"));
+}
+
+/** First staff address (legacy / display). */
+export function resolveStaffNotificationEmail(): string {
+  return resolveStaffNotificationEmails()[0] ?? DEFAULT_STAFF_NOTIFICATION_EMAIL;
 }
 
 export function resolveSmtpConfig() {

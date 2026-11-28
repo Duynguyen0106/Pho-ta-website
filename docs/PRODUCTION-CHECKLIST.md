@@ -13,7 +13,7 @@ Set in **Workers → pho-ta → Settings → Variables and secrets** (or `npx wr
 | `ADMIN_SESSION_SECRET` | 16+ random chars — signs admin cookies |
 | `CRON_SECRET` | `openssl rand -hex 32` — protects `/api/cron/reminders` |
 | `RESEND_API_KEY` *or* `SMTP_*` | Guest + staff booking emails |
-| `STAFF_NOTIFICATION_EMAIL` | Defaults in `wrangler.jsonc` to v.tran64@yahoo.com.uk |
+| `STAFF_NOTIFICATION_EMAIL` | Comma-separated inboxes (default: Photafinchley@gmail.com + v.tran64@yahoo.com.uk) |
 
 Optional: `TWILIO_*`, `OPENAI_API_KEY`, email overrides.
 

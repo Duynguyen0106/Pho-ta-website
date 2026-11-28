@@ -7,7 +7,7 @@ import {
 import { logNotification } from "../db/notification-log-store";
 import {
   isEmailConfigured,
-  resolveStaffNotificationEmail,
+  resolveStaffNotificationEmails,
   shouldSkipGuestEmail,
 } from "./config";
 import { sendTransactionalEmail } from "./mailer";
@@ -87,7 +87,7 @@ export async function sendConfirmationEmail(
 export async function sendRestaurantNotificationEmail(
   booking: Booking,
 ): Promise<boolean> {
-  const staffEmail = resolveStaffNotificationEmail();
+  const staffEmails = resolveStaffNotificationEmails();
   const { subject, html, text } = buildRestaurantNotificationEmail(booking);
 
   if (!isEmailConfigured()) {
@@ -95,36 +95,46 @@ export async function sendRestaurantNotificationEmail(
     return false;
   }
 
-  const result = await sendTransactionalEmail({
-    to: staffEmail,
-    subject,
-    html,
-    text,
-  });
+  if (staffEmails.length === 0) {
+    console.error("[email:restaurant] No STAFF_NOTIFICATION_EMAIL configured");
+    return false;
+  }
 
-  if (!result.ok) {
-    console.error("[email:restaurant:error]", result.error);
+  let anySent = false;
+  for (const staffEmail of staffEmails) {
+    const result = await sendTransactionalEmail({
+      to: staffEmail,
+      subject,
+      html,
+      text,
+    });
+
+    if (!result.ok) {
+      console.error("[email:restaurant:error]", staffEmail, result.error);
+      await logNotification({
+        bookingId: booking.id,
+        referenceCode: booking.referenceCode,
+        channel: "email",
+        type: "staff",
+        recipient: staffEmail,
+        status: "failed",
+        error: result.error,
+      });
+      continue;
+    }
+
     await logNotification({
       bookingId: booking.id,
       referenceCode: booking.referenceCode,
       channel: "email",
       type: "staff",
       recipient: staffEmail,
-      status: "failed",
-      error: result.error,
+      status: "sent",
     });
-    return false;
+    anySent = true;
   }
 
-  await logNotification({
-    bookingId: booking.id,
-    referenceCode: booking.referenceCode,
-    channel: "email",
-    type: "staff",
-    recipient: staffEmail,
-    status: "sent",
-  });
-  return true;
+  return anySent;
 }
 
 export async function sendReminderEmail(booking: Booking): Promise<boolean> {
