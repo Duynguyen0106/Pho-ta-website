@@ -41,6 +41,7 @@ npm run check-setup
    - Publishable key → `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
    - (Optional) `service_role` key → `SUPABASE_SERVICE_ROLE_KEY` (keep secret)
 4. Run **`supabase/setup-complete.sql`** in the SQL Editor (creates tables + RLS policies)
+   - Or from your machine: set `DATABASE_URL` to the **Database → Connection string (URI)** from Supabase (replace the password), then `npm run db:setup`. **Do not** put `DATABASE_URL` or the DB password on the Cloudflare Worker — the site uses the API URL and keys only.
 5. Verify: `npm run test-db`
 
 ### Step 2 — Email (Resend or SMTP)
