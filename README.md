@@ -44,6 +44,8 @@ npm run check-setup
    - Or from your machine: set `DATABASE_URL` to the **Database → Connection string (URI)** from Supabase (replace the password), then `npm run db:setup`. **Do not** put `DATABASE_URL` or the DB password on the Cloudflare Worker — the site uses the API URL and keys only.
 5. Verify: `npm run test-db`
 
+   **CLI alternative:** `supabase login` → `npm run supabase:link` → `npm run supabase:push` — see [docs/SUPABASE-CLI.md](docs/SUPABASE-CLI.md).
+
 ### Step 2 — Email (Resend or SMTP)
 
 **Option A — SMTP (Gmail / Google Workspace)** — send from the restaurant inbox without Resend:
