@@ -4,8 +4,11 @@ import {
   resolveEmailProvider,
   resolveResendApiKey,
 } from "./notifications/config";
+import { resolveAdminPassword } from "./auth/config";
 import { isSupabaseConfigured } from "./supabase/client";
 import { isUsingDefaultSupabaseConfig } from "./supabase/config";
+
+const WEAK_ADMIN = new Set(["123456", "password", "admin", "change-me"]);
 
 export type ServiceStatus = "configured" | "missing" | "dev_fallback";
 
@@ -16,6 +19,7 @@ export interface EnvStatus {
   emailProvider: "resend" | "smtp" | "none";
   sms: ServiceStatus;
   admin: ServiceStatus;
+  adminSecure: boolean;
   cron: ServiceStatus;
   productionReady: boolean;
   warnings: string[];
@@ -67,16 +71,49 @@ export function getEnvStatus(): EnvStatus {
   if (isProd && !hasCronSecret) {
     warnings.push("CRON_SECRET is not set — reminder endpoint is unprotected.");
   }
+
+  let adminSecure = true;
+  if (isProd) {
+    const hasSessionSecret = Boolean(process.env.ADMIN_SESSION_SECRET?.trim());
+    let adminPwd = "";
+    try {
+      adminPwd = resolveAdminPassword();
+    } catch {
+      adminSecure = false;
+      warnings.push(
+        "ADMIN_PASSWORD is missing or invalid — set a strong password on the Worker.",
+      );
+    }
+    if (adminPwd && WEAK_ADMIN.has(adminPwd)) {
+      adminSecure = false;
+      warnings.push(
+        "ADMIN_PASSWORD is a known weak value — change it in Worker secrets.",
+      );
+    }
+    if (!hasSessionSecret && adminPwd.length < 12) {
+      adminSecure = false;
+      warnings.push(
+        "Set ADMIN_SESSION_SECRET (16+ chars) on the Worker for secure admin sessions.",
+      );
+    }
+  }
+
   return {
     nodeEnv: process.env.NODE_ENV ?? "development",
     database: hasSupabase ? "configured" : "dev_fallback",
     email: hasEmail ? "configured" : "dev_fallback",
     emailProvider,
     sms: hasSms ? "configured" : "dev_fallback",
-    admin: "configured",
+    admin: adminSecure ? "configured" : "missing",
+    adminSecure,
     cron: hasCronSecret ? "configured" : "missing",
     productionReady: isProd
-      ? hasSupabase && hasEmail && hasSms && hasCronSecret
+      ? hasSupabase &&
+        hasServiceRole &&
+        hasEmail &&
+        hasSms &&
+        hasCronSecret &&
+        adminSecure
       : true,
     warnings,
   };

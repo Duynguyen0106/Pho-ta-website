@@ -1,3 +1,18 @@
-# Copy to .dev.vars for local Cloudflare preview (wrangler / opennext preview).
-# Do not commit .dev.vars — it may contain secrets.
+# Copy to .dev.vars for local Cloudflare preview — never commit .dev.vars.
 NEXTJS_ENV=development
+
+# Required for production parity
+# SUPABASE_SERVICE_ROLE_KEY=
+# ADMIN_PASSWORD=
+# ADMIN_SESSION_SECRET=
+# CRON_SECRET=
+
+# Email (one of)
+# RESEND_API_KEY=
+# SMTP_HOST=
+# SMTP_PORT=587
+# SMTP_USER=
+# SMTP_PASS=
+
+# STAFF_NOTIFICATION_EMAIL=v.tran64@yahoo.com.uk
+# REMINDER_MODE=daily
