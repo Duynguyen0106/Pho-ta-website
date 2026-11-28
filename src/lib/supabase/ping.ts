@@ -1,5 +1,5 @@
 import { createServerClient, isSupabaseConfigured } from "./client";
-import { isSupabaseConnectivityError } from "./errors";
+import { isMissingSupabaseTableError, isSupabaseConnectivityError } from "./errors";
 
 export type SupabasePingResult =
   | { ok: true }
@@ -15,8 +15,13 @@ export async function pingSupabase(): Promise<SupabasePingResult> {
     const supabase = createServerClient();
     const { error } = await supabase.from("bookings").select("id").limit(1);
     if (!error) return { ok: true };
-    if (error.code === "PGRST205") {
-      return { ok: true };
+    if (isMissingSupabaseTableError(error)) {
+      return {
+        ok: false,
+        reason: "error",
+        detail:
+          "Supabase is reachable but booking tables are missing — run supabase/setup-complete.sql in the SQL Editor.",
+      };
     }
     if (isSupabaseConnectivityError(error)) {
       return { ok: false, reason: "unreachable", detail: error.message };

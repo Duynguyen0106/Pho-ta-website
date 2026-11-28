@@ -6,7 +6,10 @@ import {
   createServerClient,
   isSupabaseConfigured,
 } from "../supabase/client";
-import { isSupabaseConnectivityError } from "../supabase/errors";
+import {
+  isMissingSupabaseTableError,
+  isSupabaseConnectivityError,
+} from "../supabase/errors";
 import { getDataDir } from "./data-dir";
 import type {
   Booking,
@@ -201,8 +204,8 @@ export async function getBookingsForSlot(
       .neq("status", "cancelled");
 
     if (error) {
-      if (isSupabaseConnectivityError(error)) {
-        console.warn("[store] Supabase unreachable in getBookingsForSlot, assuming slot empty");
+      if (isMissingSupabaseTableError(error) || isSupabaseConnectivityError(error)) {
+        console.warn("[store] Supabase table missing or unreachable in getBookingsForSlot, assuming slot empty");
         return [];
       }
       throw new Error(error.message);
