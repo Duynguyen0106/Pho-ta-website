@@ -20,7 +20,7 @@ const NAV_ITEMS: { id: AdminView; label: string }[] = [
   { id: "rota", label: "Staff & Rota" },
   { id: "menu", label: "Menu" },
   { id: "customers", label: "Customers" },
-  { id: "blackouts", label: "Closures" },
+  { id: "blackouts", label: "Closures & blocks" },
   { id: "settings", label: "Settings" },
   { id: "notifications", label: "Notifications" },
   { id: "reports", label: "Reports" },

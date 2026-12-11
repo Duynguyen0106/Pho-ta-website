@@ -3,6 +3,7 @@
 import { format, addDays } from "date-fns";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { AdminBookingBlocks } from "@/components/admin/AdminBookingBlocks";
 import type { BlackoutDate } from "@/lib/types";
 
 export function AdminBlackouts() {
@@ -151,6 +152,10 @@ export function AdminBlackouts() {
             ))}
           </ul>
         )}
+      </div>
+
+      <div className="border-t border-gold/20 pt-12">
+        <AdminBookingBlocks />
       </div>
     </div>
   );

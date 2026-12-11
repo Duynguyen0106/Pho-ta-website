@@ -5,7 +5,9 @@ import {
 } from "../constants";
 import { getResolvedLocation } from "../db/settings-store";
 import { isDateBlackout } from "../db/blackout-store";
+import { listBlocks } from "../db/block-store";
 import { getBookingsForSlot } from "../db/store";
+import { isSlotBlocked } from "./blocks";
 import type { AvailabilitySlot, LocationSlug } from "../types";
 
 function parseTime(time: string): Date {
@@ -68,6 +70,7 @@ export async function getAvailability(
 
   const now = new Date();
   const minBookingTime = addMinutes(now, MIN_LEAD_MINUTES);
+  const blocks = await listBlocks({ date });
 
   const availability = await Promise.all(
     slots.map(async (time) => {
@@ -77,7 +80,10 @@ export async function getAvailability(
         new Date(),
       );
 
-      if (slotDateTime < minBookingTime) {
+      if (
+        slotDateTime < minBookingTime ||
+        isSlotBlocked(blocks, date, time, locationSlug)
+      ) {
         return {
           time,
           available: false,

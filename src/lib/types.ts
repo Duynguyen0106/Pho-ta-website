@@ -23,6 +23,27 @@ export interface BlackoutDate {
   reason?: string;
 }
 
+export type BookingBlockKind = "date" | "weekly";
+
+/** Blocks online bookings for a time range on one date, or on chosen weekdays every week. */
+export interface BookingBlock {
+  id: string;
+  locationSlug?: LocationSlug;
+  kind: BookingBlockKind;
+  /** yyyy-MM-dd, set when kind is "date". */
+  date?: string;
+  /** 0 = Sunday .. 6 = Saturday, set when kind is "weekly". */
+  weekdays?: number[];
+  /** HH:mm; omitted start and end means the whole day. */
+  startTime?: string;
+  endTime?: string;
+  /** Optional yyyy-MM-dd limits for weekly blocks. */
+  validFrom?: string;
+  validUntil?: string;
+  reason?: string;
+  createdAt?: string;
+}
+
 export interface Location {
   slug: LocationSlug;
   name: string;

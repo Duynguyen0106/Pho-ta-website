@@ -22,5 +22,8 @@ drop policy if exists "Allow insert rota_settings" on rota_settings;
 drop policy if exists "Allow update rota_settings" on rota_settings;
 drop policy if exists "Allow select notification_log" on notification_log;
 drop policy if exists "Allow insert notification_log" on notification_log;
+drop policy if exists "Allow select booking_blocks" on booking_blocks;
+drop policy if exists "Allow insert booking_blocks" on booking_blocks;
+drop policy if exists "Allow delete booking_blocks" on booking_blocks;
 
 -- No permissive policies for anon/authenticated — service_role only (server-side).
