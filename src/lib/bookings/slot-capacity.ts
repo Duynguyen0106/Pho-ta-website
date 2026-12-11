@@ -1,7 +1,9 @@
 import { parse, startOfDay } from "date-fns";
 import { getResolvedLocation } from "@/lib/db/settings-store";
 import { isDateBlackout } from "@/lib/db/blackout-store";
+import { listBlocks } from "@/lib/db/block-store";
 import { getBookingsForSlot } from "@/lib/db/store";
+import { findBlockForSlot } from "@/lib/bookings/blocks";
 import type { LocationSlug } from "@/lib/types";
 
 function normalizeTime(time: string): string {
@@ -22,6 +24,19 @@ export async function checkSlotCapacity(input: {
     return {
       ok: false,
       reason: "This date is closed. Remove the closure or pick another day.",
+    };
+  }
+
+  const block = findBlockForSlot(
+    await listBlocks({ date: input.date }),
+    input.date,
+    time,
+    input.locationSlug,
+  );
+  if (block) {
+    return {
+      ok: false,
+      reason: `This time is blocked${block.reason ? ` (${block.reason})` : ""}. Tick override or pick another time.`,
     };
   }
 
